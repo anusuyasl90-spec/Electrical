@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { color: #333; line-height: 1.6; }
+/* --- Top Header Section --- */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: #fff;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px; /* Adjust based on your actual logo size */
+}
+
+.logo span {
+    color: #e45d25;
+    font-size: 14px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-call {
+    background-color: #f25b19;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.btn-book {
+    border: 2px solid #f25b19;
+    color: #f25b19;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* --- Orange Nav Bar Section --- */
+.main-nav {
+    background-color: #e45d25;
+    display: flex;
+    align-items: center;
+    padding: 15px 40px;
+    justify-content: space-between;
+}
+
+.search-container {
+    background-color: white;
+    border-radius: 25px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    width: 300px;
+}
+
+.search-container i {
+    color: #333;
+    margin-right: 10px;
+}
+
+.search-container input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+/* Container for the dropdown */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+  display: none; /* Hide initially */
+  position: absolute;
+  background-color: #d3410b; /* Orange background matching your image */
+  min-width: 800px; /* Large width for 3 columns */
+  height: 400px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1000;
+  left: 0;
+  padding: 10px;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Show on hover (or use JS for click) */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Grid Layout for Columns */
+.dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* Three equal columns */
+  gap: 40px;
+}
+
+/* Column Text Styling */
+.column h3 {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding-bottom: 10px;
+}
+
+.column a {
+  color: white;
+  padding: 8px 0;
+  text-decoration: none;
+  display: block;
+  font-size: 0.95rem;
+}
+
+.column a:hover {
+  text-decoration: underline;
+}
+
+.column p {
+  color: white;
+  line-height: 1.6;
+}
+
+
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-icons a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    position: relative;
+}
+
+.cart-badge {
+    background-color: white;
+    color: #e45d25;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    right: -12px;
+}
+:root {
+    --primary-orange: #e8632d;
+    --primary-blue: #3e82c5;
+    --text-white: #ffffff;
+}
+
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; color: #333; }
+/* Hero Section */
+.hero-emergency { position: relative; width: 100%; height: 600px; overflow: hidden; }
+.hero-emergency img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Main Container Layout */
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.top-split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; margin-top: 30px; }
+.btn-orange-call{
+    background: #f25b19;
+    padding:10px;
+    border-radius: 20px;
+}
+/* Callback Form */
+.callback-form { background: var(--primary-blue); color: #fff; padding: 25px; border-radius: 10px; }
+.callback-form input { width: 100%; padding: 12px; margin: 8px 0; border: none; border-radius: 5px; box-sizing: border-box; }
+.btn-send { background:#e45d25; color: #fff; border: none; width: 100%; padding: 12px; border-radius: 20px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+
+/* Features Grid */
+.features-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin: 40px 0; }
+.feature-card { border: 1px solid #ec3636; padding: 40px; text-align: center; border-radius: 10px; font-size: 13px; font-weight: bold; }
+.feature-card i { font-size: 24px; color: #555; margin-bottom: 10px; display: block; }
+
+/* Workmanship Split */
+.workmanship-section { display: grid; grid-template-columns: 1fr 1fr; background: var(--primary-blue); color: #fff; margin: 40px 0; border-radius: 0 15px 15px 0; overflow: hidden; }
+.workmanship-content { padding: 40px; }
+.workmanship-content p{
+    width:500px;
+}
+.workmanship-image img { width: 100%; height: 100%; object-fit: cover; }
+.btn-orange { background:#e45d25; color: #fff; border: none; padding: 12px 25px; border-radius: 25px; margin-right: 10px; font-weight: bold; }
+
+/* Blue Info Box */
+.blue-info-box { background: var(--primary-blue); color: #fff; padding: 40px; border-radius: 5px; margin-bottom: 50px; }
+.blue-info-box ul { list-style: disc; padding-left: 20px; }
+.blue-info-box li { margin-bottom: 15px; font-size: 14px; line-height: 1.6; }
+
+/* CTA Bar */
+.orange-cta-bar { background: var(--primary-orange); color: #fff; padding: 30px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.white-call-btn { background: #fff; border: none; padding: 12px 30px; border-radius: 25px; font-weight: bold; }
+/* FOOTER */
+footer {
+  background: #de6a35;
+  color: #fff;
+  padding: 50px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 30px;
+}
+</style>
+</head>
+<body>
+    <header class="top-header">
+        <div class="logo">
+            <img src="logo.png" alt="Electric Dreams">
+            <span>Electric dreams</span>
+        </div>
+        <div class="header-actions">
+            <a href="tel:+911234567890" class="btn-call">Call(+91)1234567890</a>
+            <a href="#" class="btn-book">Book Now</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search electricians">
+        </div>
+                <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            
+            <div class="dropdown">
+<li><a href="Services.html">Services <i class="fas fa-chevron-down"></i></a></li>    
+    <div class="dropdown-content">
+      <div class="dropdown-grid">
+        <div class="column">
+          <h3>Commercial services</h3>
+          <a href="#">Commercial Lighting Installation</a>
+          <a href="#">Commercial Electrician</a>
+          <a href="#">Commercial Lighting</a>
+          <a href="#">Commercial Switchboard</a>
+          <a href="#">Electrical Testing & Tagging</a>
+          <a href="#">Electrical Maintenance</a>
+          <a href="#">Electrical Safety Inspection</a>
+          <a href="#">Emergency & Outdoor Security Lighting</a>
+        </div>
+        
+        <div class="column">
+          <h3>Residential services</h3>
+          <a href="#">Air Conditioner Installation</a>
+          <a href="#">Appliance Installation</a>
+          <a href="#">CCTV & Alarm Installation</a>
+          <a href="#">Digital Antenna & TV Installation</a>
+          <a href="#">Electrical Safety Inspection</a>
+          <a href="#">Energy Assessment & Management</a>
+          <a href="#">Smart Home Installation</a>
+          <a href="#">Lighting, Fans and PowerPoints</a>
+          <a href="#">Smoke Alarm Installation</a>
+          <a href="#">Switchboard Health Check</a>
+        </div>
+        
+        <div class="column info">
+          <h3>Why Choose Us?</h3>
+          <p>Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+            <li><a href="Emergency.html">Emergency electrican</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="Areas we service.html">Areas we services</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="Account.html">Account</a>
+            <a href="Cart.html" class="cart-icon">Cart <span class="cart-badge">1</span></a>
+        </div>
+    </nav>
+
+
+
+    <section class="hero-emergency">
+        <div class="hero-image-container">
+            <img src="pic10(1).jpg" alt="24/7 Emergency Van">
+            
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="top-split">
+            <div class="intro-text">
+                <h1>Professional Emergency Electrician - Fast & Reliable</h1>
+                <p>24-hour Electrician in Electric dreams. Call Our Professional Electricians Now To Get Help Fast</p>
+                <div class="stars">★★★★★</div>
+                <p class="review-count">Over 215 google reviews</p>
+                
+                <div class="call-action-box">
+                    <img src="pic11.jpg" alt="Emergency Call" width="200">
+                    <button class="btn-orange-call">Call (+91)1234567890</button>
+                </div>
+            </div>
+
+            <div class="callback-form">
+                <h3>Request a call back</h3>
+                <p>Fill-in your details below and we will get back to you within 30 minutes or less!</p>
+                <form>
+                    <input type="text" placeholder="Name">
+                    <input type="text" placeholder="Mobile">
+                    <input type="email" placeholder="Email address">
+                    <input type="text" placeholder="Services">
+                    <button type="submit" class="btn-send">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <h2 class="section-title">Why choose our electrician?</h2>
+        <div class="features-grid">
+            <div class="feature-card"><i class="fas fa-ribbon"></i><p>Lifetime Workmanship Warranty</p></div>
+            <div class="feature-card"><i class="fas fa-check-circle"></i><p>Money Back Guarantee</p></div>
+            <div class="feature-card"><i class="fas fa-truck"></i><p>24/7 Emergency Service</p></div>
+            <div class="feature-card"><i class="fas fa-star-half-alt"></i><p>190+ 5-Star Customer Reviews</p></div>
+            <div class="feature-card"><i class="fas fa-award"></i><p>Awarded For Service Excellence</p></div>
+        </div>
+
+        <div class="workmanship-section">
+            <div class="workmanship-content">
+                <h2>Quality Workmanship</h2>
+<p>At electrical dreams, we understand that electrical emergencies can happen at any time. Whether it’s a power outage, faulty wiring, sparking outlets, or an electrical hazard, our emergency electricians are ready to respond quickly to restore safety and functionality to your home or business.
+When you call us for an emergency electrical service, our licensed electricians will promptly assess the situation, identify the cause, and provide fast, effective repairs. We follow Australian safety standards and use high-quality equipment to resolve issues safely, preventing further risks or damage.
+Our lifetime workmanship warranty reflects our confidence in the reliability of our services. If you encounter electrical problems related to our repairs, we will be there to resolve them efficiently and professionally. Your safety is our top priority.
+Choose Adelaide Urban Electrical for reliable emergency electrical services and get the help you need—day or night. With our expert team, you can have peace of mind knowing your electrical issues will be resolved quickly and safely.</p>                <div class="btn-row">
+                    <button class="btn-orange">Call Now</button>
+                    <button class="btn-orange">Send a Message</button>
+                </div>
+            </div>
+            <div class="workmanship-image">
+                <img src="pic12.jpg" alt="Our Team">
+            </div>
+        </div>
+
+        <div class="orange-cta-bar">
+            <h2>Get in Touch with Electric Dreams Electrical Today</h2>
+            <button class="white-call-btn">Call(+91)1234567890</button>
+        </div>
+
+        <div class="blue-info-box">
+            <h3>Signs you need an emergency electrician</h3>
+            <p>Many signs indicate when it's time to call a 24 hour electrician for help...</p>
+            <ul>
+                <li><strong>Smoke coming out of your outlets</strong> — Smoke from power outlets can signify faulty wiring in your home or business is faulty and needs to be replaced. if you dont have an after hours electrician on hand to inspect the problem, it could cause a fire. </li>
+                <li><strong>Smell of burning electronics</strong> — When you suddenly smell burning electronics, spmething might be wrong with your electrical system. if the smell is strong and seems to be coming from more then one device in your home, its time to call an emergency electrician.</li>
+                <li><strong>Sudden isolated loss of power</strong> — If there is a sudden loss of power over a small area or within one room of your home, this could be due to be short circuit or blown fuses to be repair immediately. </li>
+                <li><strong>Circuit breaker keeps tripping</strong> — Circuit breakers are supposed to trip when they sense too much current but if they trip too often, there might be something wrong with the wiring, or your breaker may be faulty.</li>
+            </ul>
+        </div>
+    </main>
+     <!-- FOOTER -->
+<footer>
+  <div>
+    <img src="logo.png" alt="" width="70">
+    <h4> Electric dreams</h4>
+    <p>Voltaic Electrical Provides expert residential, commercial and emergency electrical services across perth.</p>
+  </div>
+
+  <div>
+    <h4>Services</h4>
+    <p>Lighting</p>
+    <p>Smoke alarms</p>
+    <p>EV Chargers</p>
+    <p>Air conditioning</p>
+    <p>Thermographic Imaging</p>
+    <p>View All</p>
+  </div>
+
+  <div>
+    <h4>Company</h4>
+    <p>About</p>
+    <p>Service Areas</p>
+    <p>Contact</p>
+    <p>Reviews</p>
+    <P>Resources</P>
+    <p>Sitemap</p>
+  </div>
+
+  <div>
+    <h4>Get in Touch</h4>
+    <p>📍 Location, Chennai</p>
+    <p>📞 (+91)1234567890</p>
+    <p>✉ support@electricdreams.com</p>
+  </div>
+</footer>
+</body>
+</html>

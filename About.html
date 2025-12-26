@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { color: #333; line-height: 1.6; }
+/* --- Top Header Section --- */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: #fff;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px; /* Adjust based on your actual logo size */
+}
+
+.logo span {
+    color: #e45d25;
+    font-size: 14px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-call {
+    background-color: #f25b19;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.btn-book {
+    border: 2px solid #f25b19;
+    color: #f25b19;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* --- Orange Nav Bar Section --- */
+.main-nav {
+    background-color: #e45d25;
+    display: flex;
+    align-items: center;
+    padding: 15px 40px;
+    justify-content: space-between;
+}
+
+.search-container {
+    background-color: white;
+    border-radius: 25px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    width: 300px;
+}
+
+.search-container i {
+    color: #333;
+    margin-right: 10px;
+}
+
+.search-container input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+/* Container for the dropdown */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+  display: none; /* Hide initially */
+  position: absolute;
+  background-color: #d3410b; /* Orange background matching your image */
+  min-width: 800px; /* Large width for 3 columns */
+  height: 400px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1000;
+  left: 0;
+  padding: 10px;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Show on hover (or use JS for click) */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Grid Layout for Columns */
+.dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* Three equal columns */
+  gap: 40px;
+}
+
+/* Column Text Styling */
+.column h3 {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding-bottom: 10px;
+}
+
+.column a {
+  color: white;
+  padding: 8px 0;
+  text-decoration: none;
+  display: block;
+  font-size: 0.95rem;
+}
+
+.column a:hover {
+  text-decoration: underline;
+}
+
+.column p {
+  color: white;
+  line-height: 1.6;
+}
+
+
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-icons a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    position: relative;
+}
+
+.cart-badge {
+    background-color: white;
+    color: #e45d25;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    right: -12px;
+}
+/* Content Layout */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 { color: var(--primary-orange); font-size: 2.5rem; }
+
+.grid-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.grid-section img {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.license-list {
+    list-style: none;
+    padding: 0;
+    font-weight: bold;
+}
+
+/* CTA Banner */
+.cta-banner {
+    background: #e45d25;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 30px;
+}
+
+.btn-white-call {
+    background: white;
+    color: #333;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* FOOTER */
+footer {
+    margin-top: 20px;
+  background: #de6a35;
+  color: #fff;
+  padding: 50px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 30px;
+}
+</style>
+</head>
+<body>
+    <header class="top-header">
+        <div class="logo">
+            <img src="logo.png" alt="Electric Dreams">
+            <span>Electric dreams</span>
+        </div>
+        <div class="header-actions">
+            <a href="tel:+911234567890" class="btn-call">Call(+91)1234567890</a>
+            <a href="#" class="btn-book">Book Now</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search electricians">
+        </div>
+               <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            
+            <div class="dropdown">
+<li><a href="Services.html">Services <i class="fas fa-chevron-down"></i></a></li>    
+    <div class="dropdown-content">
+      <div class="dropdown-grid">
+        <div class="column">
+          <h3>Commercial services</h3>
+          <a href="#">Commercial Lighting Installation</a>
+          <a href="#">Commercial Electrician</a>
+          <a href="#">Commercial Lighting</a>
+          <a href="#">Commercial Switchboard</a>
+          <a href="#">Electrical Testing & Tagging</a>
+          <a href="#">Electrical Maintenance</a>
+          <a href="#">Electrical Safety Inspection</a>
+          <a href="#">Emergency & Outdoor Security Lighting</a>
+        </div>
+        
+        <div class="column">
+          <h3>Residential services</h3>
+          <a href="#">Air Conditioner Installation</a>
+          <a href="#">Appliance Installation</a>
+          <a href="#">CCTV & Alarm Installation</a>
+          <a href="#">Digital Antenna & TV Installation</a>
+          <a href="#">Electrical Safety Inspection</a>
+          <a href="#">Energy Assessment & Management</a>
+          <a href="#">Smart Home Installation</a>
+          <a href="#">Lighting, Fans and PowerPoints</a>
+          <a href="#">Smoke Alarm Installation</a>
+          <a href="#">Switchboard Health Check</a>
+        </div>
+        
+        <div class="column info">
+          <h3>Why Choose Us?</h3>
+          <p>Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+            <li><a href="Emergency.html">Emergency electrican</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="Areas we service.html">Areas we services</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="Account.html">Account</a>
+            <a href="Cart.html" class="cart-icon">Cart <span class="cart-badge">1</span></a>
+        </div>
+    </nav>
+
+
+    <main class="container">
+        <h1>About Electric Dreams</h1>
+        <p class="subtitle">We are here to provide tailored solutions that meet your unique electrical needs.</p>
+
+        <section class="grid-section">
+            <div class="image-box">
+                <img src="pic13.jpg" alt="Our Team">
+            </div>
+            <div class="text-box">
+                <h2>Who we are ?</h2>
+                <p>Electric dreams Group was founded with a passion for powering the community responsibly. We are a team of licensed Master Electricians and certified specialists...</p>
+                <ul class="license-list">
+                    <li>Electrical Contractors License: 12356</li>
+                    <li>Solar Accreditation Australia: Sg7638297</li>
+                    <li>Refrigeration License: L109876</li>
+                    <li>Communication License: T37634</li>
+                    <li>Cat1 Vibration Analysis</li>
+                    <li>Cat 1 Infrared Thermal Imaging</li>
+                    <li>Member of Master Electricians</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="grid-section reverse">
+            <div class="text-box">
+                <h2>Our Services</h2>
+                <p>Electric dreams Group was founded with a passion for powering the community responsibly. We are a team of licensed Master Electricians and certified specialists in solar, air conditioning, and thermal imaging, dedicated to delivering the highest standard of service.</p>
+                <p>Electrical Contractors License: 12356 
+Solar Accreditation Australia: Sg7638297
+Refrigeration License: L109876 
+Communication License: T37634
+Cat1 Vibration Analysis 
+Cat 1 Infrared Thermal Imaging 
+Member of Master Electricians </p>
+            </div>
+            <div class="image-box">
+                <img src="pic14.jpg" alt="Customer Service">
+            </div>
+        </section>
+
+        <section class="grid-section">
+            <div class="image-box">
+                <img src="pic15.jpg" alt="Commitment">
+            </div>
+            <div class="text-box">
+                <h2>Our Commitment to You</h2>
+                <p>Our comprehensive range of services is designed to address a wide variety of energy needs across residential, commercial, and industrial sectors. From electrical installations and solar systems to EV charging stations, thermal imaging, and industrial lighting, our goal is to offer solutions that not only meet immediate requirements but also support long-term sustainability.
+We work with leading brands like Clipsal, Tesla, and Solar Edge to ensure our clients receive the best products on the market. Whether you’re looking to save on energy costs, reduce environmental impact, or enhance your property’s value, we have the expertise and tools to make it happen.</p>
+            </div>
+        </section>
+         
+    </main>
+
+    <section class="cta-banner">
+        <h2>Get in Touch with Electric Dreams Electrical Today</h2>
+        <a href="tel:+911234567890" class="btn-white-call">Call(+91)1234567890</a>
+    </section>
+        <!-- FOOTER -->
+<footer>
+  <div>
+    <img src="logo.png" alt="" width="80">
+    <h4> Electric dreams</h4>
+    <p>Voltaic Electrical Provides expert residential, commercial and emergency electrical services across perth.</p>
+  </div>
+
+  <div>
+    <h4>Services</h4>
+    <p>Lighting</p>
+    <p>Smoke alarms</p>
+    <p>EV Chargers</p>
+    <p>Air conditioning</p>
+    <p>Thermographic Imaging</p>
+    <p>View All</p>
+  </div>
+
+  <div>
+    <h4>Company</h4>
+    <p>About</p>
+    <p>Service Areas</p>
+    <p>Contact</p>
+    <p>Reviews</p>
+    <P>Resources</P>
+    <p>Sitemap</p>
+  </div>
+
+  <div>
+    <h4>Get in Touch</h4>
+    <p>📍 Location, Chennai</p>
+    <p>📞 (+91)1234567890</p>
+    <p>✉ support@electricdreams.com</p>
+  </div>
+</footer>
+
+</body>
+</html>

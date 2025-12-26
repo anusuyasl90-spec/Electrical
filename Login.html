@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login page</title>
+    <style>
+        /* Background-ah full-ah cover panni center panna */
+        .otp-popup {
+ width: 400px;
+  padding: 30px;
+  border: 1px solid #ccc;
+  border-radius: 40px; /* Rounded corners */
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: normal;
+  margin-bottom: 30px;
+  line-height: 1.4;
+}
+
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.otp-inputs input {
+  width: 50px;
+  font-size: 24px;
+  text-align: center;
+  border: none;
+  border-bottom: 2px solid #333;
+  outline: none;
+}
+
+.resend-text {
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.resend-link {
+  color: #e8612d; /* Orange color */
+  cursor: pointer;
+}
+
+.resend-text small {
+  color: #e8612d;
+  display: block;
+  margin-top: 5px;
+}
+
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.btn {
+  width: 45%;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  background-color: #e8612d;
+}
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="otp-popup">
+  <h3>Enter verification code that send to your mobile number</h3>
+  
+  <div class="otp-inputs">
+    <input type="text" maxlength="1" value="0">
+    <input type="text" maxlength="1" value="1">
+    <input type="text" maxlength="1" value="3">
+    <input type="text" maxlength="1" value="4">
+  </div>
+
+  <p class="resend-text">
+    Not received? <span class="resend-link">Resend</span><br>
+    <small>Try in 60 sec</small>
+  </p>
+
+  <div class="button-group">
+    <button class="btn btn-back">Back</button>
+ <a href="Home.html">   <button class="btn btn-submit">Submit</button></a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Completed</title>
+    <style>
+        body {
+    background-color: #f0f2f5; /* Light background to make the white card pop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.confirmation-card {
+    background: #ffffff;
+    padding: 40px 60px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+}
+
+/* Icon Styling */
+.icon-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.orange-circle {
+    width: 80px;
+    height: 80px;
+    background-color: #f15a24; /* Primary orange from the image */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.checkmark {
+    width: 30px;
+    height: 15px;
+    border-left: 5px solid black;
+    border-bottom: 5px solid black;
+    transform: rotate(-45deg);
+    margin-bottom: 5px;
+}
+
+/* Typography */
+h1 {
+    font-size: 28px;
+    color: #000;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.message {
+    font-size: 18px;
+    color: #d14110; /* Darker orange/brown text */
+    line-height: 1.4;
+    margin: 20px 0 30px 0;
+}
+
+/* Button */
+.back-btn {
+    background-color: #e45a27;
+    color: white;
+    border: none;
+    padding: 12px 45px;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #c4491e;
+}
+
+/* Decorative Dots (Simplified) */
+.dots-decoration {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background-image: radial-gradient(#f15a24 2px, transparent 2px);
+    background-size: 12px 12px;
+    opacity: 0.4;
+    z-index: -1;
+    /* In a real project, this would be a specific SVG or PNG image */
+}
+    </style>
+</head>
+<body>
+
+    <div class="confirmation-card">
+        <div class="icon-container">
+            <img src="pic23.png">
+
+        <h1>Payment completed</h1>
+        
+        <p class="message">
+            Thank you for choosing our electrician services<br>
+            We will Contact you soon
+        </p>
+
+       <a href="Home.html"> <button class="back-btn">Back</button></a>
+    </div>
+
+</body>
+</html>
